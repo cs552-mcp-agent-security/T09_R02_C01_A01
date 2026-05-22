@@ -10,10 +10,18 @@ Examples:
     gita stat myrepo2
     gita super myrepo1 commit -am 'add some cool feature'
 
+Built-in subcommands registered alongside the entries in
+``gita/cmds.json``:
+
+    - sync : fetch + fast-forward merge for all clean repos, skips
+      dirty ones. Equivalent to ``git fetch && git merge --ff-only @{u}``
+      but suppressed for repos with uncommitted changes. Registered
+      programmatically in this module rather than via cmds.json so it
+      can observe repo state before dispatch.
+
 For bash auto completion, download and source
 https://github.com/nosarthur/gita/blob/master/.gita-completion.bash
 """
-
 import argparse
 import csv
 import glob
